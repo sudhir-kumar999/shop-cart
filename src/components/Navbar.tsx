@@ -21,8 +21,6 @@ import ShoppingCartIcon from "@mui/icons-material/ShoppingCart";
 import HomeIcon from "@mui/icons-material/Home";
 import { NavLink, useNavigate } from "react-router-dom";
 import CategoryIcon from "@mui/icons-material/Category";
-import { productContext } from "../context/ProductContext";
-// import AccountBoxIcon from "@mui/icons-material/AccountBox";
 const Search = styled("div")(({ theme }) => ({
   position: "relative",
   borderRadius: theme.shape.borderRadius,
@@ -247,6 +245,7 @@ const Navbar = () => {
             value={value}
             onChange={(event, newValue) => {
               setValue(newValue);
+              console.log(event)
             }}
           >
             <BottomNavigationAction

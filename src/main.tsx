@@ -8,7 +8,7 @@ import { BrowserRouter } from "react-router-dom";
 import ProductProvider from "./context/ProductProvider.tsx";
 
 createRoot(document.getElementById("root")!).render(
-  // <StrictMode>
+  <StrictMode>
     <ProductProvider>
       <BrowserRouter>
         <StyledEngineProvider enableCssLayer>
@@ -17,5 +17,5 @@ createRoot(document.getElementById("root")!).render(
         </StyledEngineProvider>
       </BrowserRouter>
     </ProductProvider>
-  // {/* </StrictMode>, */}
+  </StrictMode>,
 );

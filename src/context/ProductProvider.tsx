@@ -266,7 +266,7 @@ const signal = controller.signal;
     console.log(input);
     if (!input.trim()) {
       dispatch({ type: "SEARCH_OFF" });
-      return;
+      return; 
     }
     try {
         const url = `https://dummyjson.com/products/search?q=${input}`;

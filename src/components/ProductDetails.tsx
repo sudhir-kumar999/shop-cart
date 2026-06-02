@@ -14,9 +14,8 @@ const controller = new AbortController();
 
 const ProductDetails = () => {
   const { id } = useParams();
-  const { states, addToCart, fetchProductWithId, dispatch} = useContext(productContext)!;
+  const { states, addToCart, fetchProductWithId} = useContext(productContext)!;
     const navigate=useNavigate()
-    // console.log("selected product",states.selectProduct)
   useEffect(() => {
     if (id) {
 
@@ -25,21 +24,17 @@ const ProductDetails = () => {
     return ()=>{
         controller.abort()
         
-        // console.log("abort controller called")
     }
 
   }, [id]);
-//   console.log(id);
-// console.log(states.selectProduct)
 
   if(states.loading){
-    // console.log(states.loading)
     return <p className="mt-20">loading...</p>
   }
   const product = states.selectProduct;
   console.log(product);
   if (states.error) {
-    return <p className=" flex justify-center items-center flex-col h-screen gap-4">No product found Error : {states?.error?.message}
+    return <p className=" flex justify-center items-center flex-col h-screen gap-4">No product found Error : {states?.error}
     <Button onClick={()=>navigate("/")} sx={{border:2}}>Go to Home</Button>
     </p>;
   }
