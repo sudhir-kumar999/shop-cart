@@ -11,6 +11,7 @@ import Typography from "@mui/joy/Typography";
 import Grid from "@mui/material/Grid";
 import { NavLink } from "react-router-dom";
 import CardActionArea from "@mui/material/CardActionArea";
+ import { toast } from 'react-toastify';
 
 const SearchPage = () => {
   const [searchParam] = useSearchParams();
@@ -89,7 +90,9 @@ const SearchPage = () => {
                 <CardOverflow>
                   <Button
                     variant="solid"
-                    onClick={() => addToCart(ele)}
+                    onClick={() => {
+                      toast.success("added to cart")
+                      addToCart(ele)}}
                     color="danger"
                     size="lg"
                   >

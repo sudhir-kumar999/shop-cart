@@ -10,6 +10,7 @@ import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
 const controller = new AbortController();
 // const signal = controller.signal;
+ import { toast } from 'react-toastify';
 
 
 const ProductDetails = () => {
@@ -90,7 +91,10 @@ const ProductDetails = () => {
         </Typography>
         <Button
           size="medium"
-          onClick={() => addToCart(product)}
+          onClick={() => {
+            toast.success("Added to cart")
+            addToCart(product)
+          }}
           className="bg-gray-200 font-bold ml-4"
         >
           Add to Cart

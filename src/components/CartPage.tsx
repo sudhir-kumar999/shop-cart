@@ -12,7 +12,7 @@ import { NavLink, useNavigate } from "react-router-dom";
 import CardActionArea from "@mui/material/CardActionArea";
 import IconButton from "@mui/material/IconButton";
 import Box from "@mui/material/Box";
-
+import { toast } from 'react-toastify';
 type item = {
   id: number;
   qty: number;
@@ -69,7 +69,6 @@ const CartPage = () => {
                   </AspectRatio>
                 </CardOverflow>
                 <CardContent>
-                  {/* <Typography level="body-xs">{ele.title}</Typography> */}
                   <NavLink to={`/${ele.id}`}>
                     <Typography
                       sx={{
@@ -111,11 +110,13 @@ const CartPage = () => {
                   <IconButton
                     size="small"
                     disabled={ele.qty <= 1}
-                    onClick={() =>
+                    onClick={() =>{
+                      toast.success("decreased by 1")
+
                       dispatch({
                         type: "UPDATE_QTY",
                         payload: { id: ele.id, qty: ele.qty - 1 },
-                      })
+                      })}
                     }
                   >
                     -
@@ -124,11 +125,12 @@ const CartPage = () => {
                   <IconButton
                     size="small"
                     disabled={ele.qty >= 10}
-                    onClick={() =>
+                    onClick={() =>{
+                      toast.success("increased by 1")
                       dispatch({
                         type: "UPDATE_QTY",
                         payload: { id: ele.id, qty: ele.qty + 1 },
-                      })
+                      })}
                     }
                   >
                     +
@@ -138,7 +140,9 @@ const CartPage = () => {
                   variant="solid"
                   color="danger"
                   size="lg"
-                  onClick={() => dispatch({ type: "DELETE", payload: ele.id })}
+                  onClick={() => {
+                    toast.error("Removed from cart")
+                    dispatch({ type: "DELETE", payload: ele.id })}}
                 >
                   Remove From cart
                 </Button>

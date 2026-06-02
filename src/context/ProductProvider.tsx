@@ -97,7 +97,6 @@ function reducer(states: stateType, action: stateAction) {
       const check = states.cart.find(
         (ele: item) => ele.id == action.payload.id,
       );
-      console.log("check", check);
       if (check) {
         return {
           ...states,

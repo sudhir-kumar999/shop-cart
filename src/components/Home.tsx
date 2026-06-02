@@ -10,6 +10,8 @@ import Typography from "@mui/joy/Typography";
 import Grid from "@mui/material/Grid";
 import { NavLink, useNavigate } from "react-router-dom";
 import CardActionArea from "@mui/material/CardActionArea";
+ import { toast } from 'react-toastify';
+
 const Home = () => {
   const { states, addToCart } = useContext(productContext)!;
 //   console.log(states);
@@ -89,7 +91,9 @@ const Home = () => {
                 </CardActionArea>
                 <CardOverflow>
                   <Button
-                    onClick={() => addToCart(ele)}
+                    onClick={() =>{ 
+                      toast.success("added to cart")
+                      addToCart(ele)}}
                     variant="solid"
                     color="danger"
                     size="lg"

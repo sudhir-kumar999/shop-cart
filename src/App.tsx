@@ -8,6 +8,8 @@ import CategoryDetails from './components/CategoryDetails'
 import SearchPage from './components/SearchPage'
 import NotFound from './components/NotFound'
 import CheckOut from './components/CheckOut'
+ import { ToastContainer } from 'react-toastify';
+
 
 const App = () => {
   return (
@@ -23,6 +25,7 @@ const App = () => {
         <Route path="/checkout" element={<CheckOut/>}/>
         <Route path="*" element={<NotFound/>}/>
       </Routes>
+      <ToastContainer/>
     </div>
   )
 }

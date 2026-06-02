@@ -19,6 +19,7 @@ const CheckOut = () => {
   function handleSubmit() {
     console.log(formdata);
   }
+  alert("This page is under maintenance")
   const finalPrice = ((Number(totalprice) * 118) / 100).toFixed(2);
   const [formdata, setFormData] = useState({
     userName: "",

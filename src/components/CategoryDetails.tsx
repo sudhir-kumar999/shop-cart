@@ -11,6 +11,8 @@ import Typography from "@mui/joy/Typography";
 import Grid from "@mui/material/Grid";
 import { NavLink } from "react-router-dom";
 import CardActionArea from "@mui/material/CardActionArea";
+ import { toast } from 'react-toastify';
+
 const CategoryDetails = () => {
   const { slug } = useParams();
   const navigate = useNavigate();
@@ -97,7 +99,9 @@ const CategoryDetails = () => {
                 </CardActionArea>
                 <CardOverflow>
                   <Button
-                    onClick={() => addToCart(ele)}
+                    onClick={() => {
+                      toast.success("added to cart")
+                      addToCart(ele)}}
                     variant="solid"
                     color="danger"
                     size="lg"
