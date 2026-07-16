@@ -1,85 +1,136 @@
 import Button from "@mui/material/Button";
 import Box from "@mui/material/Box";
 import TextField from "@mui/material/TextField";
-import { useContext, useState } from "react";
 import TextareaAutosize from "@mui/material/TextareaAutosize";
+import { useContext, useState } from "react";
 import { productContext } from "../context/ProductContext";
 import { useNavigate } from "react-router-dom";
-// import TroubleshootTwoToneIcon from '@mui/icons-material/TroubleshootTwoTone';
+import { toast } from "react-toastify";
+
 const CheckOut = () => {
   const { states } = useContext(productContext)!;
   const { cart } = states;
-  console.log(cart);
-  const navigate=useNavigate()
-  const totalprice = states.cart
-    .reduce((total, item) => {
+
+  const navigate = useNavigate();
+
+  if (cart.length === 0) {
+    navigate("/cart");
+  }
+
+  const totalPrice = cart
+    .reduce(function (total, item) {
       return total + item.price * item.qty;
     }, 0)
     .toFixed(2);
-  function handleSubmit() {
-    console.log(formdata);
-  }
-  alert("This page is under maintenance")
-  const finalPrice = ((Number(totalprice) * 118) / 100).toFixed(2);
-  const [formdata, setFormData] = useState({
-    userName: "",
+
+  const finalPrice = ((Number(totalPrice) * 118) / 100).toFixed(2);
+
+  const [formData, setFormData] = useState({
+    name: "",
     address: "",
-    price: finalPrice,
     mobile: "",
   });
 
-  if(cart.length==0){
-    navigate("/cart")
+  function handleSubmit() {
+    if (formData.name.trim() === "") {
+      toast.error("Enter your name");
+      return;
+    }
+
+    if (formData.address.trim() === "") {
+      toast.error("Enter your address");
+      return;
+    }
+
+    if (!/^[0-9]{10}$/.test(formData.mobile)) {
+      toast.error("Enter valid mobile number");
+      return;
+    }
+
+    toast.success("🎉 Order Placed Successfully");
+
+    console.log({
+      ...formData,
+      price: finalPrice,
+      cart,
+    });
+
+    setFormData({
+      name: "",
+      address: "",
+      mobile: "",
+    });
+
+    // navigate("/");
   }
 
   return (
-    <div className="mt-29 flex justify-center items-center">
+    <div className="mt-24 flex justify-center">
       <Box
         sx={{
+          width: 300,
           display: "flex",
           flexDirection: "column",
-          alignItems: "center",
-          "& > :not(style)": { m: 1 },
+          gap: 2,
         }}
       >
+        <h2 style={{ textAlign: "center" }}>Checkout</h2>
+
         <TextField
-          helperText="Please enter your name"
-          id="demo-helper-text-misaligned"
           label="Name"
-          value={formdata.userName}
+          value={formData.name}
           onChange={(e) =>
-            setFormData({ ...formdata, userName: e.target.value })
+            setFormData({
+              ...formData,
+              name: e.target.value,
+            })
           }
         />
+
         <TextareaAutosize
-          aria-label="empty textarea"
-          placeholder="Enter full address"
-          style={{ width: 200 }}
-          value={formdata.address}
-          onChange={(e) =>
-            setFormData({ ...formdata, address: e.target.value })
-          }
-          className="border"
-        />
-        <TextField
-          helperText="Please enter your name"
-          id="demo-helper-text-misaligned"
-          label="price"
-          slotProps={{
-            input:{
-                readOnly:true
-            }
+          placeholder="Enter Address"
+          minRows={4}
+          style={{
+            width: "100%",
+            padding: "10px",
+            border:"1px solid gray"
           }}
-          value={formdata.price +" $"}
-          onChange={(e) => setFormData({ ...formdata, price: e.target.value })}
+          value={formData.address}
+          onChange={(e) =>
+            setFormData({
+              ...formData,
+              address: e.target.value,
+            })
+          }
         />
+
         <TextField
-          helperText="Please enter your name"
-          id="demo-helper-text-misaligned"
-          label="Mobile Number"
-          onChange={(e) => setFormData({ ...formdata, mobile: e.target.value })}
+          label="Total Price"
+          value={`$${finalPrice}`}
+          slotProps={{
+    input: {
+      readOnly: true,
+    },
+  }}
         />
-        <Button onClick={handleSubmit}>Submit</Button>
+
+        <TextField
+          label="Mobile Number"
+          value={formData.mobile}
+          onChange={(e) =>
+            setFormData({
+              ...formData,
+              mobile: e.target.value,
+            })
+          }
+        />
+
+        <Button
+          variant="contained"
+          onClick={handleSubmit}
+        >
+          Place Order
+        </Button>
       </Box>
     </div>
   );
